@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/new_static/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/static/new_static/css/tareef-custum.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/new_static/fontawesome/css/all.min.css">
+  <!-- FavIcon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/static/new_static/images/brand/Favicon.svg" />
+
+  <title>KFUPM | Tareef System</title>
+</head>
+
+<body class="bg-baby-blue">
+  <div id="notification-bar" class="notification-bar d-none">
+    <span><strong> housing-letter.pdf</strong> File has been downloaded successfully!</span>
+  </div>
+  <!-- navbar start -->
+  <nav class="navbar navbar-expand-lg shadow-sm py-lg-0 bg-white">
+    <div class="container-fluid d-lg-flex d-block justify-content-between container">
+      <div class="d-flex gap-3 align-items-center">
+        <a class="navbar-brand" href="#">
+          <span class="kfupm-logo">
+            <img src="/static/new_static/images/kfupm_logo_en.svg" class="d-lg-block d-none" alt="KFUPM Logo English" />
+            <img src="/static/new_static/images/kfupm_logo_icon.svg" class="d-lg-none" alt="KFUPM Logo Icon" />
+          </span>
+        </a>
+        <a href="#" class="website-title">
+          Tareef System
+        </a>
+        <!-- Hamburger toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" title="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Offcanvas element for aria-controls -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body d-flex d-md-none">
+            <!-- Add navigation links here if needed -->
+              <form action="/logout/" method="post" class="d-inline">
+                <input type="hidden" name="csrfmiddlewaretoken" value="1OrXEMY474Mqdyz6Id39t9kkj6CFcC2rge8XEtZKfA3zMQ7LYcbawb1JA93J70vz">
+                <button type="submit" class="btn btn-link text-dark p-0 align-baseline">Log Out <i class="fa-solid fa-right-from-bracket ps-1"></i></button>
+              </form>
+          </div>
+        </div>
+      </div>
+      <div class="d-none d-md-flex align-items-center ms-auto gap-3 py-4">
+          <form action="/logout/" method="post" class="d-inline">
+            <input type="hidden" name="csrfmiddlewaretoken" value="1OrXEMY474Mqdyz6Id39t9kkj6CFcC2rge8XEtZKfA3zMQ7LYcbawb1JA93J70vz">
+            <button type="submit" class="btn btn-link text-dark p-0 align-baseline">Log Out <i class="fa-solid fa-right-from-bracket ps-1"></i></button>
+          </form>
+          <!-- User Welcome with Icon -->
+        <div class="d-flex align-items-center gap-2">
+
+
+
+
+
+          <!-- User Welcome text -->
+          <div>
+
+
+
+
+
+
+
+
+
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- navbar end -->
+
+  <!-- Section -->
+  <div class="container-fluid">
+    <div class="row p-5">
+      <main class="app-shell">
+          <div class="container">
+              
+                  <!-- Hero -->
+                  <div class="text-center my-4">
+                      <h2 class="text-primary">Welcome to KFUPM Tareef System</h2>
+                      <p>Access your official documents in just a few clicks</p>
+                  </div>
+
+                  <!-- end hero -->
+              
+              
+    
+        
+            <div class="alert alert-danger" role="alert">
+                202356410 is not honor student
+            </div>
+        
+    
+    <div id="loading-icon" style="display: none; text-align: center;">
+        <br/>
+        <br/>
+        <i class="fas fa-spinner fa-spin" style="font-size: 24px;"></i> Loading...
+    </div>
+    <div id="results"
+         hx-target="#results"
+         hx-get="/reports/student-info/" hx-trigger="load"
+         hx-indicator="#loading-icon">
+
+    </div>
+    <div class="row mt-4 " id="letter-form-row">
+    </div>
+
+
+    <script>
+        // Optional: Show loading icon while fetching data
+        document.addEventListener('htmx:configRequest', function (event) {
+            if (event.target && event.target.closest && event.target.closest('#results')) {
+                document.getElementById('loading-icon').style.display = 'block';
+            }
+        });
+
+        // Hide loading icon once the request is complete
+        document.addEventListener('htmx:afterSwap', function (event) {
+            document.getElementById('loading-icon').style.display = 'none';
+        });
+
+        // On "Honor Letter" card click: scroll to the form row and show a spinner in it
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('.honor-letter-card')) {
+                return;
+            }
+            const letterFormRow = document.getElementById('letter-form-row');
+            letterFormRow.innerHTML = '<div class="w-100 text-center py-5">' +
+                '<i class="fas fa-spinner fa-spin" style="font-size: 24px;"></i> Loading...' +
+                '</div>';
+            letterFormRow.scrollIntoView({behavior: 'smooth', block: 'center'});
+        });
+    </script>
+
+
+<footer class="bg-light text-center text-muted fixed-bottom py-2 shadow-sm">
+  © 2025 Information Technology - KFUPM. All Rights Reserved.
+</footer>
+        </div>
+      </main>
+
+
+
+    </div>
+  </div>
+
+
+  <!-- scripts -->
+  <script src="/static/new_static/js/tareef-system.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="text/javascript" src="/static/new_static/js/jquery-3.6.0.min.js"></script>
+
+  <script type="text/javascript" src="/static/new_static/js/htmx.min.js"></script>
+
+  <script>
+      $(document).ready(function ($) {
+
+          $('#reports-form').on('change', function () {
+              $(this.form).attr("action", this.value);
+          });
+      });
+  </script>
+
+  
+
+  
+</body>
+
+</html>

@@ -5,6 +5,7 @@ const honorLetters = [
   { label: "2024 — 2nd Term", file: "/certificates/honor-2024-2.pdf" },
   { label: "2025 — 1st Term", file: "/certificates/honor-2025-1.pdf" },
   { label: "2026 — 2nd Term", file: "/certificates/honor-2026-2.pdf" },
+  { label: "2026 — 1st Term", file: "/certificates/honor-2026-1.pdf" },
 ];
 
 export default function Education() {
@@ -18,7 +19,7 @@ export default function Education() {
         </div>
 <p className="text-[#8a6f4e] mb-6">B.Sc. Computer Engineering — GPA: 3+ / 4.00</p>
         <div className="mb-6">
-          <p className="text-[#412402] font-medium mb-2">Awarded 1st, 2nd, and 3rd Academic Honors across six consecutive semesters</p>
+          <p className="text-[#412402] font-medium mb-2">Awarded 1st, 2nd, and 3rd Academic Honors across seven consecutive semesters</p>
           <div className="flex flex-wrap gap-2">
             {honorLetters.map((honor) => (
               <a key={honor.label} href={honor.file} target="_blank" rel="noopener noreferrer" className="text-xs bg-[#FBEAF0] text-[#993556] px-3 py-1.5 rounded-full hover:bg-[#F4C0D1] transition">
