@@ -4,7 +4,7 @@ const honorLetters = [
   { label: "2024 — 1st Term", file: "/certificates/honor-2024-1.pdf" },
   { label: "2024 — 2nd Term", file: "/certificates/honor-2024-2.pdf" },
   { label: "2025 — 1st Term", file: "/certificates/honor-2025-1.pdf" },
-  { label: "2026 — 2nd Term", file: "/certificates/honor-2026-2.pdf" },
+  { label: "2025 — 2nd Term", file: "/certificates/honor-2026-2.pdf" },
   { label: "2026 — 1st Term", file: "/certificates/honor-2026-1.pdf" },
 ];
 
